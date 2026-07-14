@@ -39,13 +39,8 @@ tree = client.tree
 async def on_ready():
     print(f"[Bot] Logged in as {client.user}")
     try:
-        guild_id = os.getenv("GUILD_ID")
-        if guild_id:
-            await tree.sync(guild=discord.Object(id=int(guild_id)))
-            print(f"[Bot] Slash commands synced to guild {guild_id}")
-        else:
-            await tree.sync()
-            print("[Bot] Slash commands synced globally")
+        await tree.sync()
+        print("[Bot] Slash commands synced globally")
     except Exception as e:
         print(f"[Bot] Slash sync note: {e}")
 
